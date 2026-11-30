@@ -3,15 +3,4 @@ on: [push]
 jobs:
 build:
 runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- uses: actions/setup-java@v4
-with:
-java-version: '17'
-distribution: 'temurin'
-- uses: gradle/actions/setup-gradle@v3
-- run: gradle assembleDebug
-- uses: actions/upload-artifact@v4
-with:
-name: remeslnik-za-rohem.apk
-path: app/build/outputs/apk/debug/app-debug.apk
+steps: [{uses: actions/checkout@v4}, {uses: actions/setup-java@v4, with: {java-version: '17', distribution: 'temurin'}}, {uses: gradle/actions/setup-gradle@v3}, {run: gradle assembleDebug}, {uses: actions/upload-artifact@v4, with: {name: remeslnik-za-rohem.apk, path: app/build/outputs/apk/debug/app-debug.apk}}]
